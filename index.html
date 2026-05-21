@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drpayload - Generator</title>
+    <style>
+        :root {
+            --bg-color: #0d0f18;
+            --card-bg: #131722;
+            --primary-color: #00ff88;
+            --text-color: #ffffff;
+            --text-secondary: #8492a6;
+            --border-color: #1f2438;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Topbar do Aplicativo */
+        header {
+            background-color: var(--card-bg);
+            padding: 15px 30px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 22px;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        /* Layout tela cheia dividido em duas colunas */
+        .main-container {
+            display: flex;
+            flex: 1;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .panel {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Coluna da Esquerda: Configurações */
+        .config-side {
+            flex: 1;
+        }
+
+        /* Coluna da Direita: Resultado */
+        .result-side {
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-color);
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            background-color: var(--bg-color);
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+
+        .checkbox-item input {
+            accent-color: var(--primary-color);
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Botões */
+        button {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 6px;
+            color: #000;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: auto; /* Empurra o botão para o final do card */
+        }
+
+        button:hover {
+            background-color: #00cc6e;
+        }
+
+        button:active {
+            transform: scale(0.99);
+        }
+
+        /* Área de Saída */
+        .textarea-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            flex: 1;
+            resize: none;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            background-color: #090a10;
+            padding: 15px;
+            line-height: 1.5;
+        }
+
+        .btn-copy {
+            background-color: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-copy:hover {
+            background-color: rgba(0, 255, 136, 0.08);
+        }
+
+        /* Responsividade para telas menores (Celulares) */
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .panel {
+                margin-bottom: 10px;
+            }
+            button {
+                margin-top: 15px;
+            }
+            textarea {
+                min-height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Drpayload</h1>
+        <p>Advanced Network Payload Generator</p>
+    </header>
+
+    <div class="main-container">
+        <main class="panel config-side">
+            <div class="form-group">
+                <label for="host">URL / Host / Bug:</label>
+                <input type="text" id="host" placeholder="Ex: m.claro.com.br" value="m.claro.com.br">
+            </div>
+
+            <div class="form-group">
+                <label for="method">Método de Requisição:</label>
+                <select id="method">
+                    <option value="GET">GET</option>
+                    <option value="POST">POST</option>
+                    <option value="CONNECT">CONNECT</option>
+                    <option value="PUT">PUT</option>
+                    <option value="OPTIONS">OPTIONS</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Headers Extras:</label>
+                <div class="checkbox-grid">
+                    <label class="checkbox-item" for="keepAlive">
+                        <input type="checkbox" id="keepAlive" checked>
+                        Keep-Alive
+                    </label>
+                    <label class="checkbox-item" for="onlineHost">
+                        <input type="checkbox" id="onlineHost" checked>
+                        Online Host
+                    </label>
+                    <label class="checkbox-item" for="userAgent">
+                        <input type="checkbox" id="userAgent" checked>
+                        User-Agent
+                    </label>
+                    <label class="checkbox-item" for="forwardHost">
+                        <input type="checkbox" id="forwardHost">
+                        Forward Host
+                    </label>
+                </div>
+            </div>
+
+            <button onclick="gerarPayload()">Gerar Configuração</button>
+        </main>
+
+        <section class="panel result-side">
+            <div class="textarea-wrapper">
+                <label for="output">Resultado da Payload:</label>
+                <textarea id="output" readonly placeholder="Aguardando geração de dados..."></textarea>
+            </div>
+            <button class="btn-copy" onclick="copiarPayload()">Copiar Código</button>
+        </section>
+    </div>
+
+    <script>
+        function gerarPayload() {
+            const host = document.getElementById('host').value.trim() || 'exemplo.com';
+            const method = document.getElementById('method').value;
+            
+            const keepAlive = document.getElementById('keepAlive').checked;
+            const onlineHost = document.getElementById('onlineHost').checked;
+            const userAgent = document.getElementById('userAgent').checked;
+            const forwardHost = document.getElementById('forwardHost').checked;
+
+            let payload = `${method} http://${host}/ HTTP/1.1[crlf]`;
+            
+            if (onlineHost) payload += `Host: ${host}[crlf]`;
+            if (userAgent) payload += `User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Drpayload/1.0[crlf]`;
+            if (keepAlive) payload += `Connection: keep-alive[crlf]`;
+            if (forwardHost) payload += `X-Forward-Host: ${host}[crlf]`;
+            
+            payload += `[crlf]`;
+
+            document.getElementById('output').value = payload;
+        }
+
+        function copiarPayload() {
+            const outputText = document.getElementById('output');
+            if (!outputText.value) {
+                alert('Por favor, gere uma payload primeiro!');
+                return;
+            }
+            outputText.select();
+            outputText.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(outputText.value);
+            alert('Copiado com sucesso para a área de transferência!');
+        }
+    </script>
+
+</body>
+</html>
